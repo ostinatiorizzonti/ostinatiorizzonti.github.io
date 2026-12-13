@@ -68,6 +68,13 @@
     el.textContent = new Date().getFullYear();
   });
 
+  /* --- Email protette dai programmi che raccolgono indirizzi:
+         nell'HTML le due parti sono scritte al contrario, il link si compone qui --- */
+  var alContrario = function (s) { return s.split('').reverse().join(''); };
+  document.querySelectorAll('a[data-email-u][data-email-d]').forEach(function (a) {
+    a.href = 'mailto:' + alContrario(a.dataset.emailU) + '@' + alContrario(a.dataset.emailD);
+  });
+
   /* --- Newsletter (Brevo) --- */
   document.querySelectorAll('form[data-newsletter]').forEach(function (form) {
     var esito = form.querySelector('.modulo-newsletter__esito');
