@@ -832,6 +832,59 @@ p {
   }
 }
 
+/* Il racconto di un incontro passato (dentro "I primi passi", prima del calendario) */
+.racconto {
+  display: grid;
+  margin-top: clamp(4.5rem, 9vw, 7rem);
+  background: var(--carta);
+  border: var(--tratto);
+  border-radius: var(--raggio-mano);
+  box-shadow: 10px 10px 0 var(--verde);
+  overflow: hidden;
+}
+.racconto__foto {
+  margin: 0;
+}
+.racconto__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.racconto__testo {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+}
+.racconto__titolo {
+  margin-bottom: 1rem;
+  font-family: var(--font-titoli);
+  font-size: clamp(2.25rem, 4.5vw, 3rem);
+  line-height: 1.05;
+}
+.racconto__testo p:not(.sopratitolo) {
+  color: var(--testo-tenue);
+}
+.racconto__testo p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 899px) {
+  .racconto__foto {
+    border-bottom: var(--tratto);
+  }
+}
+@media (min-width: 900px) {
+  .racconto {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: stretch;
+  }
+  .racconto__foto {
+    border-right: var(--tratto);
+  }
+  .racconto__testo {
+    align-self: center;
+  }
+}
+
 /* Prossimi eventi (dentro "I primi passi") */
 .prossimi-eventi {
   margin-top: clamp(4.5rem, 9vw, 7rem);
